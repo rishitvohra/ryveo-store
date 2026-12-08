@@ -254,3 +254,28 @@ body.ryveo-checkout-unified #ryveo-checkout-form>.ryveo-btn{width:100%;min-heigh
 body.ryveo-checkout-unified #ryveo-checkout-form>.ryveo-btn:hover{background:#c8ed35!important;transform:translateY(-2px)}
 body.ryveo-checkout-unified .collection-footer{border-color:#deddd3!important;color:#77786d!important}
 @media(max-width:600px){body.ryveo-checkout-unified .ryveo-shell{padding-top:32px}body.ryveo-checkout-unified #ryveo-checkout-form{padding:18px}body.ryveo-checkout-unified .ryveo-checkout-card{padding:20px}}
+
+
+/* RYVEO cart + checkout layout refinement */
+.ryveo-page .ryveo-shell{width:min(1480px,96%);max-width:1480px;padding-left:clamp(14px,2.2vw,34px);padding-right:clamp(14px,2.2vw,34px)}
+.ryveo-cart-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.8fr);gap:clamp(20px,3vw,42px);align-items:start;margin-top:20px}
+.ryveo-cart-layout .ryveo-cart-list{margin:0;min-width:0}
+.ryveo-cart-layout .ryveo-summary{width:100%;max-width:none;margin:0;position:sticky;top:104px;padding:clamp(18px,2vw,28px)}
+.ryveo-cart-layout .ryveo-summary-title{margin-bottom:14px}
+.ryveo-cart-layout .ryveo-coupon{margin:14px 0;padding:14px 0}
+.ryveo-cart-layout .ryveo-coupon-message{min-height:0;margin-top:8px}
+.ryveo-page .ryveo-checkout-summary{max-width:920px;width:100%}
+.ryveo-page .ryveo-checkout-card{width:100%}
+@media(max-width:900px){.ryveo-cart-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:18px}.ryveo-cart-layout .ryveo-summary{top:90px;padding:18px}}
+@media(max-width:760px){
+ .ryveo-page .ryveo-shell{width:100%;padding:30px 16px 60px}
+ .ryveo-cart-layout{grid-template-columns:1fr;gap:18px;margin-top:12px}
+ .ryveo-cart-layout .ryveo-summary{position:static;order:-1;width:100%;padding:18px}
+ .ryveo-cart-layout .ryveo-cart-list{order:2}
+ .ryveo-cart-row{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}
+ .ryveo-cart-row .row-end{grid-column:2;justify-content:space-between}
+ .ryveo-coupon-entry{align-items:stretch}
+ .ryveo-coupon-entry button{min-height:44px}
+ .ryveo-checkout-summary{margin-top:16px}
+}
+@media(max-width:420px){.ryveo-page .ryveo-shell{padding-left:12px;padding-right:12px}.ryveo-cart-layout .ryveo-summary{padding:15px}.ryveo-coupon-entry{gap:6px}.ryveo-coupon-entry button{min-width:88px;padding:0 10px}}
