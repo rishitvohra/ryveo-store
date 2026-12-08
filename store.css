@@ -279,3 +279,12 @@ body.ryveo-checkout-unified .collection-footer{border-color:#deddd3!important;co
  .ryveo-checkout-summary{margin-top:16px}
 }
 @media(max-width:420px){.ryveo-page .ryveo-shell{padding-left:12px;padding-right:12px}.ryveo-cart-layout .ryveo-summary{padding:15px}.ryveo-coupon-entry{gap:6px}.ryveo-coupon-entry button{min-width:88px;padding:0 10px}}
+
+
+/* Keep coupon and add-to-cart feedback pinned to the viewport, above the page content. */
+.ryveo-summary{display:flex;flex-direction:column}
+.ryveo-summary-title{order:-3}
+.ryveo-summary .ryveo-shipping-progress{order:-2}
+.ryveo-summary .ryveo-coupon{order:-1}
+.ryveo-coupon-celebration,.ryveo-sad-celebration{position:fixed!important;inset:0!important;width:100vw;height:100dvh;z-index:11050!important;overflow-y:auto;overscroll-behavior:contain}
+.ryveo-coupon-celebration .ryveo-coupon-pop,.ryveo-sad-celebration .ryveo-sad-card{margin:auto;max-height:calc(100dvh - 40px);overflow-y:auto}
