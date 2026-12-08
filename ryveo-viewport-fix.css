@@ -55,3 +55,52 @@ body.boys-page:before,body.girls-page:before{
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* RYVEO full-monitor width override — hard reset any inherited narrow page wrapper. */
+html,body{
+  display:block!important;
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:100vw!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+body>.collection-header,
+body>main,
+body>.collection-footer{
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+body.ryveo-page .ryveo-shell,
+body #ryveo-product-page{
+  width:min(1600px,96vw)!important;
+  max-width:1600px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.ryveo-page .ryveo-product-layout{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;
+  gap:clamp(24px,4vw,64px)!important;
+}
+body.ryveo-page .ryveo-product-layout>div{min-width:0!important}
+body.ryveo-page .ryveo-product-photo{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  body.ryveo-page .ryveo-product-layout{grid-template-columns:minmax(0,1fr)!important}
+  html,body{min-width:320px!important;width:100%!important;max-width:100%!important}
+  body>.collection-header,body>main,body>.collection-footer{width:100%!important;min-width:0!important}
+}
