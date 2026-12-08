@@ -325,6 +325,60 @@ header{background:rgba(10,11,10,.88);backdrop-filter:blur(16px);border-bottom:1p
 <link rel="stylesheet" href="ryveo-site-polish.css?v=neon-bar-fix-20261124">
 <link rel="stylesheet" href="ryveo-universe.css?v=bold-20261124">
 <link rel="stylesheet" href="ryveo-30.css?v=20261124">
+
+/* RYVEO FUTURE PRODUCT SHOWCASE — scoped only to the collection cards */
+#all-drops #products{
+  position:relative;isolation:isolate;perspective:1400px;
+  padding:10px 2px 22px;
+}
+#all-drops #products:before{
+  content:"";position:absolute;inset:8% 5%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(214,255,63,.075),transparent 68%);
+  filter:blur(24px);
+}
+#all-drops #products .product{
+  transform:translateY(0) scale(1);
+  transform-origin:center center;
+  will-change:transform,filter,opacity;
+  transition:transform .65s cubic-bezier(.16,1,.3,1),filter .55s ease,
+    opacity .55s ease,border-color .4s ease,box-shadow .55s ease;
+  backface-visibility:hidden;
+}
+@media (hover:hover) and (pointer:fine){
+  #all-drops #products.has-focus .product:not(.is-showcase-active){
+    filter:blur(3px) brightness(.48) saturate(.65);
+    opacity:.58;transform:scale(.965);
+  }
+  #all-drops #products .product.is-showcase-active{
+    z-index:4;filter:blur(0) brightness(1.08) saturate(1.12);
+    opacity:1;transform:translateY(-9px) scale(1.035);
+    border-color:var(--lime);
+    box-shadow:0 0 0 1px rgba(214,255,63,.22),0 24px 65px rgba(0,0,0,.55),
+      0 0 38px rgba(214,255,63,.12);
+  }
+  #all-drops #products .product.is-showcase-active .image-wrap:after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    border:1px solid rgba(214,255,63,.38);
+    box-shadow:inset 0 0 34px rgba(214,255,63,.09);
+  }
+}
+#all-drops #products .product .image-wrap{background:
+  radial-gradient(ellipse at 50% 45%,rgba(214,255,63,.08),transparent 65%),#20211b}
+#all-drops #products .product .product-tag{
+  box-shadow:0 4px 18px rgba(0,0,0,.24);
+}
+#all-drops #products .product .view-hint{
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+@media(max-width:700px){
+  #all-drops #products{row-gap:13px;padding-top:4px}
+  #all-drops #products .product{transition:transform .35s ease,border-color .3s,box-shadow .3s}
+  #all-drops #products .product:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  #all-drops #products .product{transition:none!important;filter:none!important}
+}
+
 </head>
 <body class="site-loading">
 <div class="home-atmosphere" aria-hidden="true"></div>
@@ -508,4 +562,44 @@ document.getElementById("modal-order").addEventListener("click",()=>{if(activePr
 <script src="ryveo-phase3.js?v=20261124"></script>
 <script src="ryveo-universe.js?v=bold-20261124"></script>
 <script src="ryveo-30.js?v=20261124"></script>
+
+<script>
+/* Interactive focus: spotlight one product while keeping the full catalogue intact. */
+(function(){
+  const gallery=document.getElementById("products");
+  if(!gallery)return;
+  let active=null;
+  function focusCard(card){
+    if(!card||card.hidden)return;
+    if(active&&active!==card)active.classList.remove("is-showcase-active");
+    active=card;gallery.classList.add("has-focus");card.classList.add("is-showcase-active");
+  }
+  function clearFocus(){
+    if(active){active.classList.remove("is-showcase-active");active=null;}
+    gallery.classList.remove("has-focus");
+  }
+  gallery.addEventListener("pointerover",function(event){
+    if(event.pointerType!=="mouse")return;
+    const card=event.target.closest(".product");
+    if(card&&gallery.contains(card))focusCard(card);
+  });
+  gallery.addEventListener("pointerleave",function(event){
+    if(event.pointerType==="mouse")clearFocus();
+  });
+  gallery.addEventListener("focusin",function(event){
+    const card=event.target.closest(".product");
+    if(card)focusCard(card);
+  });
+  gallery.addEventListener("focusout",function(){
+    requestAnimationFrame(function(){
+      if(!gallery.contains(document.activeElement))clearFocus();
+    });
+  });
+  const observer=new MutationObserver(function(){
+    if(active&&active.hidden)clearFocus();
+  });
+  observer.observe(gallery,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+})();
+</script>
+
 </body></html>
