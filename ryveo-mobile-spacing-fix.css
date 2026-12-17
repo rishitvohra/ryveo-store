@@ -1,0 +1,95 @@
+/* RYVEO — focused mobile spacing and overflow corrections
+   Loaded after the existing theme layers. Desktop styles remain untouched. */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { min-width:0; }
+  img, video, iframe { max-width:100%; }
+
+  /* Home: remove oversized vertical gaps while keeping section hierarchy. */
+  .hero {
+    min-height:0 !important;
+    height:auto !important;
+    padding:48px 5% 34px !important;
+  }
+  .hero h1.graffiti-wordmark {
+    margin-top:16px !important;
+    margin-bottom:12px !important;
+    line-height:.88 !important;
+  }
+  .hero-visual {
+    width:min(76%, 300px) !important;
+    max-width:300px !important;
+    margin:26px auto 4px !important;
+  }
+  .hero-note { margin-top:16px !important; }
+  .shop-doorway { padding-top:38px !important; padding-bottom:38px !important; }
+  .doorway-head { margin-bottom:18px !important; }
+  .doorway-grid { gap:12px !important; }
+  .doorway-card { min-height:230px !important; padding:20px !important; }
+  .rv-drop-zone { padding-top:38px !important; padding-bottom:38px !important; }
+  .rv-drop-heading { margin-bottom:18px !important; }
+  .rv-drop-grid { gap:12px !important; }
+  .rv-drop-card { min-height:0 !important; }
+  .ryveo-lookbook-preview { padding-top:38px !important; padding-bottom:38px !important; }
+  .ryveo-lookbook-preview > * { min-width:0; }
+  .manifesto { padding-top:36px !important; padding-bottom:36px !important; }
+  .manifesto p { margin-top:12px !important; margin-bottom:12px !important; }
+  .category-section { padding-top:38px !important; padding-bottom:38px !important; }
+  .section-head { margin-bottom:16px !important; gap:10px !important; }
+  #all-drops #products { padding:4px 0 16px !important; gap:12px !important; }
+  .custom-banner { margin-top:24px !important; margin-bottom:24px !important; padding:22px !important; }
+  .ryveo-recent-section { padding-top:34px !important; padding-bottom:34px !important; }
+  .trust-strip { padding-top:30px !important; padding-bottom:30px !important; gap:12px !important; }
+  .trust-strip > * { min-width:0; }
+  .footer-top { gap:22px !important; padding-top:30px !important; padding-bottom:24px !important; }
+  .footer-bottom { padding-top:14px !important; padding-bottom:14px !important; }
+
+  /* Collection pages: override desktop-sized hero minimums and excessive section padding. */
+  .collection-header { min-height:60px !important; padding:10px 4% !important; gap:8px !important; }
+  .collection-hero,
+  .boys-page .collection-hero,
+  .girls-page .collection-hero {
+    min-height:0 !important;
+    height:auto !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:20px !important;
+    padding:38px 5% 30px !important;
+  }
+  .collection-title { margin:12px 0 14px !important; }
+  .collection-desc { margin:0 0 16px !important; }
+  .collection-art { width:min(78%,330px) !important; max-width:330px !important; margin:8px auto 0 !important; }
+  .collection-products { padding:34px 4% 42px !important; }
+  .products-top { margin-bottom:16px !important; gap:8px !important; }
+  .products-top h2 { margin-top:4px !important; }
+  .products-top p { margin:8px 0 0 !important; }
+  .collection-grid { gap:10px !important; }
+  .collection-product { min-width:0; padding:7px !important; }
+  .collection-product-info { padding:9px 2px 3px !important; }
+  .collection-product-info p { min-height:0 !important; margin:0 !important; }
+  .collection-product-price { margin:8px 0 7px !important; }
+  .collection-custom { margin:0 4% 34px !important; padding:20px !important; gap:14px !important; }
+  .girls-mantra { margin:0 4% 34px !important; padding:28px 16px !important; gap:8px !important; }
+  .collection-footer { padding:22px 5% !important; gap:10px !important; }
+
+  /* Prevent fixed-width children and long labels from creating phantom side gaps. */
+  .collection-copy, .collection-art, .collection-products,
+  .collection-grid, .collection-product, .collection-custom,
+  .rv-drop-grid, .rv-drop-card, .doorway-grid, .doorway-card {
+    min-width:0 !important;
+    max-width:100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero { padding-left:4% !important; padding-right:4% !important; }
+  .hero-visual { width:min(72%,270px) !important; }
+  .doorway-card { min-height:205px !important; padding:16px !important; }
+  .collection-title { overflow-wrap:anywhere; }
+  .collection-grid { column-gap:8px !important; row-gap:10px !important; }
+  .collection-product-info h3 { font-size:13px !important; }
+  .collection-order { letter-spacing:.4px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-drop-card, .collection-product, .hero-visual { transition:none !important; }
+}
